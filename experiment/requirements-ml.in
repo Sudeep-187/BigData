@@ -1,0 +1,6 @@
+torch-geometric==2.6.1
+gpytorch==1.14.2
+botorch==0.16.1
+sympy==1.14.0
+filelock==3.18.0
+fsspec==2025.7.0

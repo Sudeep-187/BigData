@@ -1,0 +1,121 @@
+{
+  "study": "bd08-pilot-v2",
+  "seed": 24017,
+  "seeds": [
+    24017
+  ],
+  "spark_version": "3.5.10",
+  "cluster": {
+    "host": "127.0.0.1",
+    "port": 17077,
+    "master_ui": 18080,
+    "worker_ui": 18081,
+    "worker_port": 17078,
+    "cores": 4,
+    "heap_gib": 3,
+    "driver_gib": 1,
+    "driver_cores": 1,
+    "native_gib_per_executor": 0.5,
+    "reserve_gib": 1.25,
+    "disk_reserve_gib": 5
+  },
+  "knobs": {
+    "n": [
+      1,
+      2,
+      3
+    ],
+    "c": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "m": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "p": [
+      8,
+      16,
+      32,
+      64,
+      128,
+      200
+    ],
+    "a": [
+      false,
+      true
+    ]
+  },
+  "reference": [
+    1,
+    2,
+    1,
+    32,
+    false
+  ],
+  "limits": {
+    "attempts": 10,
+    "timeout_s": 120,
+    "deadline_s": 90,
+    "session_s": 1800,
+    "session_usd": 0.055,
+    "sample_interval_s": 0.25,
+    "gap_s": 2,
+    "max_package_w": 300
+  },
+  "tariff": {
+    "id": "illustrative-linear-2026-12-29",
+    "currency": "USD",
+    "cpu_hour": 0.04,
+    "gib_hour": 0.005,
+    "driver": true
+  },
+  "inputs": {
+    "tpch_scale": 2,
+    "tpcds_scale": 1,
+    "hibench_pages": 20000,
+    "hibench_visits": 80000,
+    "data_dir": "data/pilot-v2"
+  },
+  "training": {
+    "per_template": 20,
+    "validation_per_template": 5,
+    "epochs": 220,
+    "patience": 30,
+    "batch": 32,
+    "hidden": 64,
+    "learning_rate": 0.003
+  },
+  "online": {
+    "samples": 128,
+    "gp_maxiter": 65,
+    "scoring_batch": 16,
+    "min_observations": 3
+  },
+  "evaluation": {
+    "methods": [
+      "default",
+      "random",
+      "runtime_bo",
+      "fgcs",
+      "no_gnn",
+      "full"
+    ],
+    "normalization": [
+      90,
+      0.006,
+      9000
+    ],
+    "reference": [
+      1.5,
+      1.5,
+      3.1
+    ],
+    "output_atol": 0.0001,
+    "output_rtol": 0.000001
+  }
+}
