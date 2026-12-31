@@ -1,0 +1,30 @@
+{
+  "train": [
+    "tpch-01",
+    "tpch-03",
+    "tpch-04",
+    "tpch-06",
+    "tpch-10",
+    "tpch-12",
+    "tpch-13",
+    "tpch-14",
+    "tpch-16",
+    "tpcds-03",
+    "tpcds-07",
+    "tpcds-15",
+    "tpcds-43",
+    "tpcds-96",
+    "hibench-aggregation"
+  ],
+  "validation": [
+    "tpch-05",
+    "tpcds-48",
+    "hibench-scan"
+  ],
+  "test": [
+    "tpch-09",
+    "tpch-18",
+    "tpcds-62",
+    "hibench-join"
+  ]
+}
