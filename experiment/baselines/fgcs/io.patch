@@ -1,0 +1,34 @@
+--- a/src/framework/proposed/workload_characterization/workload/repository.py
++++ b/src/framework/proposed/workload_characterization/workload/repository.py
+@@ -18,17 +18,16 @@
+ #  Distributed on an "AS IS" basis, without warranties or conditions of any kind.
+ # -----------------------------------------------------------------------------
+ 
++from __future__ import annotations
+ from io import StringIO
+ from pathlib import Path
+ from typing import List, Optional, Dict, Any, NewType
+ import zipfile
+ from pydantic import BaseModel
+-from framework.proposed.workload_characterization.parser.feature import SparkEventLogFeatureStatistics, \
+-    SparkEventLogFeature
+ from framework.proposed.workload_characterization.workload.base import WorkloadType, InputDataSizeType
+ from framework.proposed.workload_characterization.workload.vector_descriptor import WorkloadCharacterized
+ from utils.persistence.mongo import MongoDriverConnCfg
+-from utils.persistence.mongo.driver import MongoDriver
++from historical_store import LocalHistory as MongoDriver
+ 
+ MONGO_DATABASE = "spark_event_log"
+ 
+--- a/src/utils/spark/hibench.py
++++ b/src/utils/spark/hibench.py
+@@ -26,7 +26,8 @@
+ from config import HiBenchSparkSubmitConfig, SSHConfig
+ from framework.experimental.dataset.latin_hypercube_sampling import SparkConfigurations
+ from framework.proposed.parameters import SparkParameters
+-from framework.proposed.workload_characterization.pipeline import run_characterization
++def run_characterization(*args, **kwargs):
++    raise RuntimeError('The upstream event parser is absent. Use the documented local measurement adapter.')
+ from framework.proposed.workload_characterization.workload import WorkloadRepository, WorkloadCharacterized
+ from utils.ssh import connect_via_async_ssh
+ 
