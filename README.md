@@ -44,6 +44,8 @@ Mean absolute error on the original study, using identical observations for both
 
 The test errors are much larger than the validation errors. GraphSAGE's lower pooled error is driven by Q18, where Ridge missed elapsed time by 10.26 seconds on average. Ridge was more accurate on each of the other three templates. [Per-query errors and model refits](results/README.md) show how sensitive the comparison is to the choice of test query.
 
+In a separate [five-fold check](results/data/refit-errors.csv), we held out three of the 15 training templates at a time. Across three training seeds, GraphSAGE's template-averaged errors ranged from **1.39 to 1.46 s** and **42.57 to 43.32 J**. Ridge averaged **3.08 s** and **91.89 J**. We repeated model fitting only. The original online search used one seed.
+
 ### What happened when we ran the selected settings again?
 
 On a separate WSL 2 worker, we ran each setting five times per query, with randomized order. We kept the original choices fixed. Across four query means, the selected settings used **44.52% less modeled cost** and **0.60% less elapsed time** than defaults. One core throughout reduced cost by **53.10%** and increased elapsed time by **9.44%**. WSL exposed no CPU package counter, so the original energy finding has no independent replication here.
@@ -77,6 +79,17 @@ python -m streamlit run experiment/dashboard/sample.py --server.address 127.0.0.
 
 With the [Ubuntu environment and benchmark data](experiment/README.md) prepared, run `./bd08 recommend examples/revenue.sql` inside `experiment/`. The command builds the physical plan and prints copyable `spark-submit` options. It does not collect the query output.
 
+Sample output from [the revenue query](experiment/examples/revenue.sql) on our WSL worker, with the local file path and common launcher flags omitted for brevity.
+
+```text
+Prediction only. The query was not executed.
+  runtime_s = 11.79618
+  cost_usd = 0.0005570418
+  energy_j = 406.8376
+```
+
+The model recommended one executor with three cores, 1 GiB of heap, 32 shuffle partitions and AQE on. The energy value is a forecast from the model trained on Ubuntu.
+
 ### Where each objective is implemented
 
 | Objective | Code | Evidence |
@@ -90,3 +103,5 @@ With the [Ubuntu environment and benchmark data](experiment/README.md) prepared,
 **Scope.** The original search used one laptop, one seed and four held-out queries. The [follow-up analyses](results/README.md) cover model refits and repeated deployments of the original choices. The tariff is illustrative and energy covers only the CPU package.
 
 **Reference.** Garralda-Barrio, Eiras-Franco and Bolón-Canedo, [A Hybrid Metaheuristics–Bayesian Optimization Framework with Safe Transfer Learning for Continuous Spark Tuning](https://doi.org/10.1016/j.future.2025.108325), FGCS 178 (2026), 108325. The [upstream software](https://github.com/mgarralda/spark-self-tuning-framework) is pinned in the setup script.
+
+**License.** The [MIT License](LICENSE) covers our original code. Third-party materials retain their own terms, including the [FGCS framework](experiment/baselines/fgcs/LICENSE) and [HiBench](experiment/benchmarks/HiBench-LICENSE.txt).
