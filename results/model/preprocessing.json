@@ -1,0 +1,92 @@
+{
+  "extra": {
+    "mean": [
+      1.451505016722408,
+      2.2040133779264215,
+      1.7525083612040133,
+      5.217261015841367,
+      0.5016722408026756,
+      18.959051997925698,
+      2.725752508361204,
+      4.0,
+      3.0,
+      1.0
+    ],
+    "scale": [
+      0.8055966914275707,
+      1.3270471457003077,
+      0.9426455668202194,
+      2.071339665601167,
+      0.4999972036028775,
+      1.2699147165263858,
+      1.2315687384295633,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "extra_features": [
+    "executors",
+    "cores",
+    "memory",
+    "log_partitions",
+    "aqe",
+    "log_input_bytes",
+    "tables",
+    "worker_cores",
+    "worker_heap_gib",
+    "driver_gib"
+  ],
+  "node": {
+    "mean": [
+      11.981210855949895,
+      0.0585840978314123,
+      7.089751191022253,
+      0.9749478079331941,
+      0.6346555323590815
+    ],
+    "scale": [
+      6.351373020350795,
+      0.46022394477075373,
+      11.17400320368259,
+      0.15628365154248866,
+      0.4815266219069242
+    ]
+  },
+  "node_features": [
+    "depth",
+    "log1p(rows)",
+    "log1p(bytes)",
+    "missing_rows",
+    "missing_bytes"
+  ],
+  "target": {
+    "mean": [
+      2.3340987392984163,
+      5.872877903365742
+    ],
+    "scale": [
+      0.25274167501446837,
+      0.2373978304646666
+    ]
+  },
+  "vocab": [
+    "<UNK>",
+    "BroadcastExchange",
+    "BroadcastHashJoin/INNER",
+    "BroadcastHashJoin/LEFT ANTI",
+    "ColumnarToRow",
+    "FileSourceScan",
+    "Filter",
+    "HashAggregate",
+    "InputAdapter",
+    "Project",
+    "ShuffleExchange",
+    "Sort",
+    "SortMergeJoin/INNER",
+    "SortMergeJoin/LEFT OUTER",
+    "SortMergeJoin/LEFT SEMI",
+    "TakeOrderedAndProject",
+    "WholeStageCodegen"
+  ]
+}

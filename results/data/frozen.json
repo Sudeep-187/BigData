@@ -1,0 +1,104 @@
+{
+  "checkpoint_sha256": "d920c811d909aebd4de8f5c5d2ffb46bee799a36cacc21a872a80536e13251ac",
+  "forecasts": [
+    {
+      "decision_time": "2026-12-29T13:35:43.139361+00:00",
+      "file_sha256": "3b0e15bd19d65937e62669cce6304fc40c633b9f7b1a3bcdf900a27fafa93f39",
+      "front_size": 21,
+      "graph_id": "c7b7c565bbfebc7a3c1546147a039470097b099fc9b5ab28f738a80b778b016b",
+      "inference_s": 0.015008555001259083,
+      "initial": [
+        1,
+        3,
+        1,
+        8,
+        true
+      ],
+      "predicted": [
+        12.16956229249046,
+        0.0005746737749231605,
+        460.99860462637133
+      ],
+      "seed": 24017,
+      "session": "test/tpch-09/full/24017",
+      "template": "tpch-09"
+    },
+    {
+      "decision_time": "2026-12-29T13:35:43.159326+00:00",
+      "file_sha256": "4652fa1b1f0abb3e2155bbcf732811ee14875faad80bcd3bfea60b27b0ae5982",
+      "front_size": 14,
+      "graph_id": "1dac5dabcedbd74f2c9bb345fe1e4caaa6b152feefaccd898fa2d308ab01f987",
+      "inference_s": 0.007777165999868885,
+      "initial": [
+        1,
+        1,
+        3,
+        16,
+        false
+      ],
+      "predicted": [
+        10.226733341174786,
+        0.00028407592614374406,
+        349.21350857321187
+      ],
+      "seed": 24017,
+      "session": "test/tpch-18/full/24017",
+      "template": "tpch-18"
+    },
+    {
+      "decision_time": "2026-12-29T13:35:43.177404+00:00",
+      "file_sha256": "8ba76842edb853aa1a0ccf75a55ef8ecd9eeed969c66fd494be3a0e03314d735",
+      "front_size": 10,
+      "graph_id": "7b8404abe3b85e62b063cd13cfa4db4ac6c6be7d8549e3ae6c55d14af0eb9d1f",
+      "inference_s": 0.00639614100145991,
+      "initial": [
+        1,
+        1,
+        3,
+        200,
+        true
+      ],
+      "predicted": [
+        7.127512350933964,
+        0.00019798645419261013,
+        249.02131486873463
+      ],
+      "seed": 24017,
+      "session": "test/tpcds-62/full/24017",
+      "template": "tpcds-62"
+    },
+    {
+      "decision_time": "2026-12-29T13:35:43.195558+00:00",
+      "file_sha256": "e511a4198eb7e40bf749fddbe9777f995f187bbcf66c44955ea132f8d898c1fc",
+      "front_size": 3,
+      "graph_id": "05d411aa31e6a91c6bc15ff9057b8886c6e842db2415cf2b912885f65cb41937",
+      "inference_s": 0.006351782998535782,
+      "initial": [
+        1,
+        1,
+        1,
+        200,
+        true
+      ],
+      "predicted": [
+        6.085956685394701,
+        0.00015214891713486754,
+        196.95277117821553
+      ],
+      "seed": 24017,
+      "session": "test/hibench-join/full/24017",
+      "template": "hibench-join"
+    }
+  ],
+  "headroom": {
+    "available_gib": 8.500938415527344,
+    "cooldown_s": 2.006025132999639,
+    "package_c": 61.0
+  },
+  "pool_sha256": "68de3a168aeb1c2b0448f0324de739965b838c5b1fc3314025faee8e557e811c",
+  "pool_size": 180,
+  "protocol": "e25ab0edf71ca7e3ef35f7226618a6c7247127b5a3313cadb8998a10abc8e060",
+  "sealed_utc": "2026-12-29T13:35:43.207031+00:00",
+  "split_id": "e4e6749da362c048cd1a77bd6f410dcefcf2460963c79d54b00e91d74892d87b",
+  "version": "9eabb5d485dcb43058d03071cb1ab90f879e4c2bb7bcffc1e233c9632fac9b90"
+}

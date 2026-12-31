@@ -1,0 +1,81 @@
+{
+  "checked_at": "2026-12-29T14:50:33.334338+00:00",
+  "completed": 743,
+  "evidence_digest": "5990a5abdafd4fc94ba0f045c3854a3747c49c7cb1d66660881c470591942fdb",
+  "fgcs_proposals": 45,
+  "forecast_sealed_utc": "2026-12-29T13:35:43.207031+00:00",
+  "models": {
+    "measured": {
+      "checkpoint_sha256": "d920c811d909aebd4de8f5c5d2ffb46bee799a36cacc21a872a80536e13251ac",
+      "labels": [
+        "runtime_s",
+        "energy_j"
+      ],
+      "training": 299,
+      "validation": 15
+    },
+    "runtime": {
+      "checkpoint_sha256": "e2bc7e74cfd00ad3a7d341f8d51d73fa97ae89406c863069998aac69eb8f91f1",
+      "labels": [
+        "runtime_s"
+      ],
+      "training": 172,
+      "validation": 15
+    }
+  },
+  "offline_designs": {
+    "measured": {
+      "complete": true,
+      "completed": 315,
+      "design_sha256": "b91464abf8ca001e234255b004a23db2d56574fa1b047f7dca4e8561faa1dcc5",
+      "next_slot": null,
+      "pending": 0,
+      "planned": 315,
+      "remaining": 0,
+      "runtime_only": false,
+      "templates": 18
+    },
+    "runtime": {
+      "complete": false,
+      "completed": 188,
+      "design_sha256": "d7fad8d2c47e1faa28f89d0ef28b1090205b4a59b4ef9651d2b7851354456cb6",
+      "next_slot": {
+        "config": [
+          3,
+          1,
+          1,
+          200,
+          true
+        ],
+        "phase": "runtime-training",
+        "round": 12,
+        "template": "tpch-14"
+      },
+      "pending": 0,
+      "planned": 315,
+      "remaining": 127,
+      "runtime_only": true,
+      "templates": 18
+    }
+  },
+  "outcomes": {
+    "aborted": 1,
+    "ok": 742
+  },
+  "paired": 550,
+  "pending": [],
+  "phase_counts": {
+    "development": 31,
+    "pilot": 5,
+    "runtime-training": 173,
+    "runtime-validation": 15,
+    "test": 204,
+    "training": 300,
+    "validation": 15
+  },
+  "pre_action_plans": 22,
+  "rows": 743,
+  "sessions": 69,
+  "templates": 22,
+  "test_submissions": 204
+}
