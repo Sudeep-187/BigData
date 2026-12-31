@@ -29,8 +29,9 @@ h2,h3 {letter-spacing:-.025em}
 </style>""",unsafe_allow_html=True)
 st.sidebar.markdown('<div class="kicker">BD-08 &nbsp;/&nbsp; SPARK 3.5.10</div>',unsafe_allow_html=True)
 st.sidebar.header("Spark tuning lab")
-if not (DATA/"manifest.json").exists():
-    st.info("Generate the benchmark inputs with ./bd08 data to begin.")
+if not (DATA/"manifest.json").exists() or st.query_params.get("sample") == "1":
+    from dashboard.sample import render
+    render()
     st.stop()
 m=manifest()
 rows,stops,rejections=load()

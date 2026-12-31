@@ -1,0 +1,98 @@
+{
+  "audit": {
+    "checked_at": "2026-12-31T13:16:54.875655+00:00",
+    "completed": 3,
+    "evidence_digest": "1f16ea46c716b13bbac7287fad479e6a3e20dfddac00850dce4bc89baab81704",
+    "fgcs_proposals": 0,
+    "forecast_sealed_utc": null,
+    "models": {},
+    "offline_designs": {},
+    "outcomes": {
+      "ok": 3
+    },
+    "paired": 0,
+    "pending": [],
+    "phase_counts": {
+      "pilot": 3
+    },
+    "pre_action_plans": 3,
+    "rows": 3,
+    "sessions": 3,
+    "templates": 3,
+    "test_submissions": 0
+  },
+  "bytes": 4893962121,
+  "lineitem_rows": 95988640,
+  "purpose": "Separate development capacity check",
+  "scale_factor": 16,
+  "split": "train",
+  "templates": [
+    {
+      "config": [
+        1,
+        2,
+        1,
+        32,
+        false
+      ],
+      "cost_usd": 0.0006551856158611111,
+      "energy_j": null,
+      "input_bytes": 3315895543,
+      "output_ok": true,
+      "planned_s": 1.6990826329997617,
+      "query_s": 10.541171280000071,
+      "reason": null,
+      "rows": 1,
+      "run_id": "46a0daf13b7e40f1a26fd40978931b0f",
+      "runtime_s": 18.14360167,
+      "status": "ok",
+      "template": "tpch-06",
+      "violations": []
+    },
+    {
+      "config": [
+        2,
+        2,
+        1,
+        32,
+        true
+      ],
+      "cost_usd": 0.0020461478790805556,
+      "energy_j": null,
+      "input_bytes": 4273464551,
+      "output_ok": true,
+      "planned_s": 2.021866150999813,
+      "query_s": 25.833646143999886,
+      "reason": null,
+      "rows": 10,
+      "run_id": "c0524485321543768e2d39cc2a10b405",
+      "runtime_s": 34.261080766,
+      "status": "ok",
+      "template": "tpch-03",
+      "violations": []
+    },
+    {
+      "config": [
+        1,
+        2,
+        1,
+        32,
+        false
+      ],
+      "cost_usd": 0.0026600318043,
+      "energy_j": null,
+      "input_bytes": 3315895543,
+      "output_ok": true,
+      "planned_s": 2.1934903410001425,
+      "query_s": 64.7768565450001,
+      "reason": null,
+      "rows": 4,
+      "run_id": "624f376e0d0e416a8e5163624587b4d8",
+      "runtime_s": 73.662419196,
+      "status": "ok",
+      "template": "tpch-01",
+      "violations": []
+    }
+  ],
+  "version": "fe8d931ca47fdd1feb26d11ae89cb2fa4f265a29efa2027a51d97d4e977fdbc6"
+}

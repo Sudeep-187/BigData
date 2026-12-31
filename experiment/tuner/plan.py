@@ -7,19 +7,22 @@ def directory(version, template):
 
 
 def add_tables(spark, manifest, name):
-    import pyarrow.parquet as pq
     spec = manifest["workloads"][name]
     tables = manifest["sources"][spec["family"]]["tables"]
-    for table in spec["tables"]:
-        info = tables[table]
-        path = DATA / info["file"]
-        columns = pq.read_schema(path).names  # footer metadata only, never a Spark scan
-        schema = ", ".join(f"{col} {info['schema'][col].replace('VARCHAR','STRING')}" for col in columns)
-        spark.read.schema(schema).parquet(str(path)).createOrReplaceTempView(table)
+    register_tables(spark, {table: tables[table] for table in spec["tables"]})
     sql = DATA / "sql" / (name + ".spark.sql")
     if digest(sql) != spec["sql_sha256"]["spark"]:
         raise ValueError("Template SQL changed")
     return spark.sql(sql.read_text())
+
+
+def register_tables(spark, tables):
+    import pyarrow.parquet as pq
+    for table, info in tables.items():
+        path = DATA / info["file"]
+        columns = pq.read_schema(path).names  # footer metadata only
+        schema = ", ".join(f"{col} {info['schema'][col].replace('VARCHAR','STRING')}" for col in columns)
+        spark.read.schema(schema).parquet(str(path)).createOrReplaceTempView(table)
 
 
 def stats(plan):

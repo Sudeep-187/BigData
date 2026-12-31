@@ -124,14 +124,14 @@ def operator_baseline(train, validation, graphs, prep):
     return np.exp(model.predict(inputs(validation))).reshape(len(validation),-1)
 
 
-def train_model(train, validation, graphs, m, folder, *, runtime_only, config=None):
+def train_model(train, validation, graphs, m, folder, *, runtime_only, config=None, seed=None):
     """No test graph and no validation row can enter fit or preprocessing."""
     check_coverage(train, validation, m)
     labels = ["runtime_s"] if runtime_only else ["runtime_s","energy_j"]
     if any(len(x.targets)!=len(labels) or min(x.targets)<=0 for x in train+validation):
         raise ValueError("Expected complete, strictly positive targets")
     cfg = config or CFG["training"]
-    seed = CFG["seed"]
+    seed = CFG["seed"] if seed is None else seed
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
@@ -237,9 +237,13 @@ def rank(pool, objectives):
 
 
 def recommend(folder, m, name, pool, *, runtime_only=False):
+    plan, graph = read_plan(m,name)
+    return recommend_graph(folder, m, name, pool, plan, graph, runtime_only=runtime_only)
+
+
+def recommend_graph(folder, m, name, pool, plan, graph, *, runtime_only=False):
     then = time.monotonic()
     model, prep = load_model(folder,m,runtime_only=runtime_only)
-    plan, graph = read_plan(m,name)
     embedding,pred = predict_pool(model,prep,graph,m["workloads"][name],pool)
     i, front, distances = rank(pool,pred)
     return dict(template=name, version=m["version"], split_id=m["split_id"], decision_time=utc(),

@@ -28,6 +28,7 @@ def main():
         "preview":"Save timing-only predictions on the four held-out plans without running Spark",
         "development":"Run counted optimizer integrations on a development template",
         "evaluate":"Run all methods on the frozen test templates, requires real RAPL",
+        "replicate":"Repeat published settings in a separate timing-only study",
         "export":"Rebuild audit tables, curves and fronts from the ledger",
         "status":"Report coverage and reader availability",
         "recover":"Conservatively close abandoned reservations after a crash",
@@ -44,7 +45,7 @@ def main():
             cmd.add_argument("--rounds",type=int,choices=range(1,CFG["training"]["per_template"]+1),
                              help="Complete through this many configuration rounds, resuming previous work")
         if name=="recommend":
-            cmd.add_argument("workload",help="Template ID from config/splits.json")
+            cmd.add_argument("workload",help="Template ID or a trusted SELECT .sql file using benchmark tables")
     args=parser.parse_args()
     action=args.action
     from . import cluster
@@ -65,6 +66,10 @@ def main():
         report=check()
         save(ROOT/"evidence/m1"/("counter-"+utc().replace(":","-")+".json"),report)
         print(json.dumps(report,indent=2))
+        return
+    if action=="replicate":
+        from .replicate import run
+        run()
         return
     if action=="smoke":
         cluster.smoke()
@@ -105,18 +110,8 @@ def main():
         from .preview import preview
         preview()
     if action=="recommend":
-        from benchmarks.generate import verify
-        from .model import recommend
-        from .online import latest_model
-        from .resources import feasible, available_gib
-        m=verify()
-        if args.workload not in m["workloads"]:
-            raise ValueError("Workload is not in the input manifest")
-        prediction=recommend(latest_model(args.runtime_only),m,args.workload,feasible(available_gib()),runtime_only=args.runtime_only)
-        path=RESULTS/"rankings"/(args.workload+"-"+utc().replace(":","-")+".json")
-        save(path,prediction,exclusive=True)
-        print("No execution. Predicted",prediction["objectives"], prediction["predicted"],
-              "at",prediction["initial"],path)
+        from .recommendation import display
+        display(args.workload, args.runtime_only)
     if action in ("development","full"):
         from .online import evaluate
         evaluate(development=True,runtime_only=getattr(args,"runtime_only",False),

@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -eu -o pipefail
+export BD08_INVOKED_FROM="$PWD"
 cd "$(dirname "$0")"
 if [[ "$(id -u)" == 0 ]]; then echo "Run the project as your normal user." >&2; exit 1; fi
 if [[ $# == 0 ]]; then set -- --help; fi

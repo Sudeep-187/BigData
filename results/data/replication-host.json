@@ -1,0 +1,20 @@
+{
+  "energy_available": false,
+  "machine": {
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12450H",
+    "java": "17.0.21.1",
+    "kernel": "6.18.58.1-microsoft-standard-WSL2",
+    "memory_kib": 7992064,
+    "threads": 12
+  },
+  "measurements": 90,
+  "spark": "3.5.10",
+  "tariff": {
+    "cpu_hour": 0.04,
+    "currency": "USD",
+    "driver": true,
+    "gib_hour": 0.005,
+    "id": "illustrative-linear-2026-12-29"
+  },
+  "version": "9eabb5d485dcb43058d03071cb1ab90f879e4c2bb7bcffc1e233c9632fac9b90"
+}

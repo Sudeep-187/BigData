@@ -1,0 +1,115 @@
+{
+  "hibench-aggregation": [
+    "uservisits"
+  ],
+  "hibench-join": [
+    "rankings",
+    "uservisits"
+  ],
+  "hibench-scan": [
+    "uservisits"
+  ],
+  "tpcds-03": [
+    "date_dim",
+    "item",
+    "store_sales"
+  ],
+  "tpcds-07": [
+    "customer_demographics",
+    "date_dim",
+    "item",
+    "promotion",
+    "store_sales"
+  ],
+  "tpcds-15": [
+    "catalog_sales",
+    "customer",
+    "customer_address",
+    "date_dim"
+  ],
+  "tpcds-43": [
+    "date_dim",
+    "store",
+    "store_sales"
+  ],
+  "tpcds-48": [
+    "customer_address",
+    "customer_demographics",
+    "date_dim",
+    "store",
+    "store_sales"
+  ],
+  "tpcds-62": [
+    "date_dim",
+    "ship_mode",
+    "warehouse",
+    "web_sales",
+    "web_site"
+  ],
+  "tpcds-96": [
+    "household_demographics",
+    "store",
+    "store_sales",
+    "time_dim"
+  ],
+  "tpch-01": [
+    "lineitem"
+  ],
+  "tpch-03": [
+    "customer",
+    "lineitem",
+    "orders"
+  ],
+  "tpch-04": [
+    "lineitem",
+    "orders"
+  ],
+  "tpch-05": [
+    "customer",
+    "lineitem",
+    "nation",
+    "orders",
+    "region",
+    "supplier"
+  ],
+  "tpch-06": [
+    "lineitem"
+  ],
+  "tpch-09": [
+    "lineitem",
+    "nation",
+    "orders",
+    "part",
+    "partsupp",
+    "supplier"
+  ],
+  "tpch-10": [
+    "customer",
+    "lineitem",
+    "nation",
+    "orders"
+  ],
+  "tpch-12": [
+    "lineitem",
+    "orders"
+  ],
+  "tpch-13": [
+    "customer",
+    "orders"
+  ],
+  "tpch-14": [
+    "lineitem",
+    "part"
+  ],
+  "tpch-16": [
+    "customer",
+    "part",
+    "partsupp",
+    "supplier"
+  ],
+  "tpch-18": [
+    "customer",
+    "lineitem",
+    "orders"
+  ]
+}
