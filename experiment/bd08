@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+set -eu -o pipefail
+cd "$(dirname "$0")"
+if [[ "$(id -u)" == 0 ]]; then echo "Run the project as your normal user." >&2; exit 1; fi
+if [[ $# == 0 ]]; then set -- --help; fi
+if [[ "$1" == verify ]]; then exec bash scripts/verify_host.sh; fi
+if [[ "$1" == setup ]]; then exec bash scripts/setup.sh; fi
+if [[ ! -x .venv/bin/python ]]; then echo "Run ./bd08 verify then ./bd08 setup first" >&2; exit 2; fi
+source scripts/local_env.sh
+unset BD08_CAPACITY_CHECK
+if [[ "$1" = capacity ]]; then export BD08_CAPACITY_CHECK=1; fi
+export JAVA_HOME="$PWD/.runtime/jdk17" SPARK_HOME="$PWD/.runtime/spark"
+export PATH="$JAVA_HOME/bin:$PWD/.venv/bin:$SPARK_HOME/bin:$PATH"
+export PYSPARK_PYTHON="$PWD/.venv/bin/python" PYSPARK_DRIVER_PYTHON="$PWD/.venv/bin/python"
+export SPARK_LOCAL_IP=127.0.0.1 SPARK_LOCAL_HOSTNAME=127.0.0.1
+export SPARK_CONF_DIR="$PWD/work/conf" SPARK_LOCAL_DIRS="$PWD/work/scratch"
+export SPARK_DAEMON_MEMORY=512m SPARK_MASTER_OPTS="-Dspark.master.rest.enabled=false"
+export PYTHONPATH="$PWD" PYTHONHASHSEED=0 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=2
+export MPLCONFIGDIR="$PWD/.cache/matplotlib" NUMEXPR_NUM_THREADS=2
+export STREAMLIT_BROWSER_GATHER_USAGE_STATS=false
+mkdir -p work/scratch work/conf
+if [[ "$1" = test ]]; then shift; exec .venv/bin/python -m pytest -q "$@"; fi
+if [[ "$1" = dashboard ]]; then shift; exec .venv/bin/python -m streamlit run dashboard/app.py --server.address 127.0.0.1 --server.headless true --server.fileWatcherType none "$@"; fi
+exec .venv/bin/python -m tuner "$@"
