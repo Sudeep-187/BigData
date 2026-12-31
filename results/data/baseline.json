@@ -1,0 +1,10 @@
+{
+  "all_twenty_groups_and_pooled_metrics_match": true,
+  "archive": "external/fgcs/resources/experiment_results/performance_model/garralda_perf_model_result_N.txt",
+  "settings": "Ridge alpha=2.0, Nucleus, beta=1",
+  "pooled": [
+    "MAE: 163.045 | RMSE: 517.132 | P95: 903.808 | Max: 4431.059",
+    "Kendall tau (fold-agg): 0.694 | Precision@10 (fold-agg): 0.805 | ESR_mu (fold-avg): 31.450"
+  ],
+  "sha256": "65b3b310b3df8943c6660b13579630c3328f75dadbebf9047bdb341ff60eeb05"
+}
